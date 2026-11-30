@@ -138,3 +138,5 @@ zsdoc/data
 # Agest
 .antigravitycli/
 
+
+**/.claude/settings.local.json
