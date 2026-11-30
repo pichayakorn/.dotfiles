@@ -10,5 +10,13 @@ key=~/.ssh/id_ed25519
 export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-$XDG_RUNTIME_DIR/ssh-agent.socket}"
 ssh-add -T "$key.pub" >/dev/null 2>&1 && exit 0 # already unlocked
 
+# Wait until omarchy-shell answers IPC (up to 60s) so the prompt opens on a drawn desktop
+# instead of racing the shell's ~10s load on this slow CPU. Then let it settle a moment.
+for _ in {1..120}; do
+  omarchy-shell shell ping >/dev/null 2>&1 && break
+  sleep 0.5
+done
+sleep 2
+
 SSH_ASKPASS=~/.local/bin/ssh-askpass-gum SSH_ASKPASS_REQUIRE=force ssh-add "$key" </dev/null >/dev/null 2>&1 ||
   omarchy-notification-send -u low "SSH key still locked" "Your first push or signed commit will ask for the passphrase"
