@@ -71,6 +71,9 @@ if [[ -d $OMARCHY_PATH ]]; then
   check "grep -qF 'require(\"hypr.hachi\")' ~/.config/hypr/hyprland.lua" "hyprland.lua loads hachi.lua" "hyprland.lua lost its hachi.lua line (run install.sh --link-only)"
   check "systemctl --user show-environment | grep -q '^SSH_ASKPASS='" "SSH agent and passphrase dialog set up" "SSH agent settings not active (log out and back in after install)"
   check "[[ -n \${SSH_AUTH_SOCK:-} ]]" "this session uses the SSH agent" "this session has no SSH agent yet (log out and back in; restart AI agents too)"
+  # Omarchy's menu (Setup > Security > SSH Agent) can switch on its own agent, which takes over
+  check "! systemctl --user -q is-enabled gcr-ssh-agent.socket && [[ ! -e ~/.config/environment.d/90-gcr-ssh-agent.conf ]]" \
+    "Omarchy's gcr SSH agent is off" "Omarchy's gcr SSH agent is on and replaces yours (run omarchy-remove-service-ssh-agent)"
 
   for entry in "${OWNED[@]}"; do
     IFS='|' read -r name src mine <<<"$entry"
