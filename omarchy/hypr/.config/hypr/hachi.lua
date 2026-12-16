@@ -34,6 +34,10 @@ hl.on("window.open", function(window)
   discord_launch = { workspace = window.workspace.id, at = os.time() }
 end)
 
+-- かな (JIS Katakana/Hiragana key, keycode 101) switches English / Thai. The layouts
+-- come from omarchy-setup-keyboard; Left Alt + Right Alt keeps working too.
+o.bind("code:101", "Switch keyboard layout (English / Thai)", "hyprctl switchxkblayout all next")
+
 -- Natural (inverse) touchpad scrolling.
 hl.config({
   input = {

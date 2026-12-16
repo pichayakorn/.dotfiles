@@ -8,6 +8,7 @@ Personal dotfiles, linked into `~` with GNU Stow. Two profiles: **Omarchy** (lay
 - `omarchy/<pkg>/`: Omarchy only (`tmux hypr starship ssh hooks`).
 - `standalone/<pkg>/`: macOS / Arch only (`zsh git alacritty btop tmux nvim fastfetch zed`).
 - `windows/`: PowerShell profile, never stowed.
+- `system/`: files for outside `~` (`keyd/default.conf` → `/etc/keyd/`), copied by `install.sh` with sudo, never stowed.
 - `templates/`: per-machine files copied once, never linked (`gitconfig.local` → `~/.gitconfig.local`).
 - `upstream/omarchy/`: Omarchy files as last reviewed, the baseline `dotfiles-check` diffs against.
 

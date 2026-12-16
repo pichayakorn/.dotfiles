@@ -42,7 +42,7 @@ If the repo folder already exists, the script uses it as it is (no `git pull`). 
 
 ### On Omarchy
 
-1. **Packages**: installs only what Omarchy doesn't ship: `stow git-delta ghq git-lfs ouch zsh wget` (zsh only runs the scripts in `~/.local/bin`; your login shell stays bash). No system upgrade: that's `omarchy update`'s job.
+1. **Packages**: installs only what Omarchy doesn't ship: `stow git-delta ghq git-lfs ouch zsh wget keyd` (zsh only runs the scripts in `~/.local/bin`; your login shell stays bash). No system upgrade: that's `omarchy update`'s job. Then copies `system/keyd/default.conf` to `/etc/keyd/` (when it differs; the old one goes to the backup folder) and enables `keyd` (see [Keyboard](#️-keyboard)).
 2. **Links** the `common/` and `omarchy/` packages into `~`. Files in the way are moved to the backup folder (see [Logs and backups](#logs-and-backups)).
 3. **Hook lines**: adds one line each to `~/.bashrc`, `~/.config/hypr/hyprland.lua` and `~/.config/tmux/tmux.conf` that loads your file, and enables `ssh-agent.socket`.
 4. **`~/.gitconfig.local`**: copied from `templates/gitconfig.local` if it doesn't exist.
@@ -64,6 +64,23 @@ Then open a new terminal, and log out and back in so the SSH agent and its passp
 6. Restarts your shell as a zsh login shell.
 
 Afterwards: open `nvim` once so Lazy.nvim installs its plugins, and set your terminal font to **IosevkaTerm Nerd Font**.
+
+## ⌨️ Keyboard
+
+Layouts are Omarchy's: run `omarchy-setup-keyboard` once per machine and pick **English (US)**, then **Thai** (Kedmanee). It saves `~/.config/omarchy/keyboard-layouts`, which isn't tracked (Omarchy rewrites the file on each save). Switch with **かな** (bound in `hachi.lua`) or Omarchy's **Left Alt + Right Alt**.
+
+Key remaps run in [keyd](https://github.com/rvaiya/keyd), below Hyprland, from `system/keyd/default.conf` (US layout with stickers on a JIS ThinkPad keyboard):
+
+| Key | Does |
+|---|---|
+| Caps Lock | Control; **Caps + [** is Esc; **Shift + Caps** is Caps Lock |
+| ¥ | Backspace |
+| ろ | Right Shift |
+| 無変換 | Esc |
+| 変換 | Compose (Omarchy's Shift + Caps compose, moved) |
+| かな | switch English / Thai |
+
+After editing the keyd file: `sudo install -m 644 system/keyd/default.conf /etc/keyd/ && sudo keyd reload` (or a full `./install.sh`). `dotfiles-check` flags it when `/etc/keyd/default.conf` differs from the repo. To see what a key sends: `sudo keyd monitor`.
 
 ## 🔑 SSH and commit signing
 

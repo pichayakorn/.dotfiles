@@ -56,7 +56,7 @@ if [[ "$DISTRO" == "Omarchy" ]]; then
     PROFILE_PACKAGES=(tmux hypr starship ssh hooks)
     REAL_DIRS=(.local/bin .config/environment.d)
     # What Omarchy doesn't ship (dotfiles-check verifies the commands)
-    OMARCHY_PACMAN=(stow git-delta ghq git-lfs ouch zsh wget)
+    OMARCHY_PACMAN=(stow git-delta ghq git-lfs ouch zsh wget keyd)
 else
     PROFILE="standalone"
     PROFILE_PACKAGES=(zsh git alacritty btop tmux nvim fastfetch zed)
@@ -170,6 +170,22 @@ if ! $LINK_ONLY; then
         # (dlmusic, yt-split); the login shell stays bash.
         info "Installing packages..."
         sudo pacman -S --needed --noconfirm "${OMARCHY_PACMAN[@]}"
+
+        # Key remaps (Caps = Ctrl, JIS keys), see system/keyd/default.conf. It goes to
+        # /etc, which stow can't link into, so it's copied; only when it differs.
+        KEYD_CONF="$DOTFILES_DIR/system/keyd/default.conf"
+        if cmp -s "$KEYD_CONF" /etc/keyd/default.conf; then
+            info "keyd config is up to date"
+        else
+            info "Installing keyd config to /etc/keyd/default.conf..."
+            if [ -e /etc/keyd/default.conf ]; then
+                mkdir -p "$BACKUP_DIR/etc/keyd"
+                cp /etc/keyd/default.conf "$BACKUP_DIR/etc/keyd/" && info "Old keyd config saved in $BACKUP_DIR/etc/keyd/"
+            fi
+            sudo install -D -m 644 "$KEYD_CONF" /etc/keyd/default.conf
+            systemctl -q is-active keyd && sudo keyd reload
+        fi
+        systemctl -q is-enabled keyd || sudo systemctl enable --now keyd
     fi
 
     # 2. Oh My Zsh (standalone only; Omarchy uses bash)
@@ -211,6 +227,8 @@ if $DRY_RUN && [[ "$DISTRO" == "Omarchy" ]]; then
     else
         info "Packages already installed: ${OMARCHY_PACMAN[*]}"
     fi
+    cmp -s "$DOTFILES_DIR/system/keyd/default.conf" /etc/keyd/default.conf \
+        || info "Would install system/keyd/default.conf to /etc/keyd/ (a full install, not --link-only)"
 fi
 
 HAVE_STOW=true
