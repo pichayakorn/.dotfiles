@@ -99,6 +99,9 @@ alias dlfhd='yt-dlp -f "bestvideo[height<=1080]+bestaudio" --merge-output-format
 alias dls='yt-split'  # ~/.local/bin/yt-split
 alias get-title='yt-dlp --get-filename -o "%(title)s"'
 alias dlx='yt-dlp -x --audio-format mp3 --audio-quality 0 -o "%(title)s.%(ext)s"'  # audio only, as mp3
+# fast download: aria2c with 8 connections (DASH/HLS streams stay on yt-dlp's own downloader),
+# part files kept in ./unfinished, stop if a fragment is missing
+alias ytd='yt-dlp -P temp:unfinished --abort-on-unavailable-fragments --downloader aria2c --downloader dash,m3u8:native --downloader-args "aria2c:-x 8 -s 8"'
 
 # ex = EXtractor for all kinds of archives
 # usage: ex <file>

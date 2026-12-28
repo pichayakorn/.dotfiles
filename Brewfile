@@ -13,6 +13,7 @@ brew "ouch"
 brew "fastfetch"
 brew "btop"
 brew "yt-dlp"
+brew "aria2"  # yt-dlp downloader for the ytd alias
 brew "ffmpeg"
 brew "lazygit"
 brew "git-delta"

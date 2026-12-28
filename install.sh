@@ -56,7 +56,7 @@ if [[ "$DISTRO" == "Omarchy" ]]; then
     PROFILE_PACKAGES=(tmux hypr starship ssh hooks)
     REAL_DIRS=(.local/bin .config/environment.d)
     # What Omarchy doesn't ship (dotfiles-check verifies the commands)
-    OMARCHY_PACMAN=(stow git-delta ghq git-lfs ouch zsh wget keyd)
+    OMARCHY_PACMAN=(stow git-delta ghq git-lfs ouch zsh wget keyd aria2)
 else
     PROFILE="standalone"
     PROFILE_PACKAGES=(zsh git alacritty btop tmux nvim fastfetch zed)
@@ -162,7 +162,7 @@ if ! $LINK_ONLY; then
     elif [[ "$DISTRO" == "Arch" ]]; then
         info "Updating the system and installing packages..."
         sudo pacman -Syu --needed --noconfirm zsh git stow curl wget \
-            neovim bat ripgrep fzf fd zoxide eza ouch fastfetch btop yt-dlp ffmpeg lazygit \
+            neovim bat ripgrep fzf fd zoxide eza ouch fastfetch btop yt-dlp aria2 ffmpeg lazygit \
             git-delta tmux ghq github-cli git-lfs mise alacritty zed ttf-iosevkaterm-nerd discord
     elif [[ "$DISTRO" == "Omarchy" ]]; then
         # No -Syu: system upgrades go through `omarchy update`. Omarchy already ships

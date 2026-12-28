@@ -42,7 +42,7 @@ If the repo folder already exists, the script uses it as it is (no `git pull`). 
 
 ### On Omarchy
 
-1. **Packages**: installs only what Omarchy doesn't ship: `stow git-delta ghq git-lfs ouch zsh wget keyd` (zsh only runs the scripts in `~/.local/bin`; your login shell stays bash). No system upgrade: that's `omarchy update`'s job. Then copies `system/keyd/default.conf` to `/etc/keyd/` (when it differs; the old one goes to the backup folder) and enables `keyd` (see [Keyboard](#️-keyboard)).
+1. **Packages**: installs only what Omarchy doesn't ship: `stow git-delta ghq git-lfs ouch zsh wget keyd aria2` (zsh only runs the scripts in `~/.local/bin`; your login shell stays bash). No system upgrade: that's `omarchy update`'s job. Then copies `system/keyd/default.conf` to `/etc/keyd/` (when it differs; the old one goes to the backup folder) and enables `keyd` (see [Keyboard](#️-keyboard)).
 2. **Links** the `common/` and `omarchy/` packages into `~`. Files in the way are moved to the backup folder (see [Logs and backups](#logs-and-backups)).
 3. **Hook lines**: adds one line each to `~/.bashrc`, `~/.config/hypr/hyprland.lua` and `~/.config/tmux/tmux.conf` that loads your file, and enables `ssh-agent.socket`.
 4. **`~/.gitconfig.local`**: copied from `templates/gitconfig.local` if it doesn't exist.
@@ -129,7 +129,7 @@ Prefer the installer. On **Omarchy, always use the installer**: it also adds the
 4. **Tools**:
    ```bash
    brew bundle --file=Brewfile                  # macOS
-   sudo pacman -S --needed neovim bat ripgrep fzf fd zoxide eza ouch fastfetch btop yt-dlp ffmpeg lazygit \
+   sudo pacman -S --needed neovim bat ripgrep fzf fd zoxide eza ouch fastfetch btop yt-dlp aria2 ffmpeg lazygit \
      git-delta tmux ghq github-cli git-lfs mise alacritty zed ttf-iosevkaterm-nerd discord   # Arch
    yay -S vscodium-bin                          # Arch, AUR (or paru / pamac)
    ```

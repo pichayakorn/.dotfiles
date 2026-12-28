@@ -51,7 +51,7 @@ done
 (( unlinked )) || ok "all dotfiles are linked"
 
 # Commands your dotfiles call (aliases, git config, lazygit, ~/.local/bin scripts)
-commands=(git nvim mise stow zsh delta ghq git-lfs lazygit fzf eza bat rg zoxide ouch yt-dlp ffmpeg wget tmux)
+commands=(git nvim mise stow zsh delta ghq git-lfs lazygit fzf eza bat rg zoxide ouch yt-dlp aria2c ffmpeg wget tmux)
 [[ $packages == *omarchy/* ]] && commands+=(gum starship)
 missing=()
 for cmd in "${commands[@]}"; do command -v "$cmd" >/dev/null || missing+=("$cmd"); done
