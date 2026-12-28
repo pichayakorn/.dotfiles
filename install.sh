@@ -368,10 +368,16 @@ else
     info "No SSH key yet: run 'ssh-setup --remote' for GitHub push/pull and commit signing."
 fi
 
-# 9. Verify (some SSH agent items only pass after logging out and back in)
+# 9. Verify (on Omarchy, the SSH agent items only pass after logging out and back in)
 echo ""
 info "Checking the setup..."
-"$DOTFILES_DIR/common/bin/.local/bin/dotfiles-check" || warn "See the ✗ items above; rerun 'dotfiles-check' after logging out and back in."
+if ! "$DOTFILES_DIR/common/bin/.local/bin/dotfiles-check"; then
+    if [[ "$PROFILE" == "omarchy" ]]; then
+        warn "See the ✗ items above; the SSH agent ones pass after logging out and back in, then rerun 'dotfiles-check'."
+    else
+        warn "See the ✗ items above, fix them (signing: ~/.gitconfig.local), then rerun 'dotfiles-check'."
+    fi
+fi
 
 # 10. Final Reminders
 echo ""
