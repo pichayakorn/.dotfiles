@@ -9,7 +9,7 @@ A collection of configuration files for [Omarchy](https://omarchy.org), macOS an
   - **Neovim**: Powerful config using [Lazy.nvim](https://github.com/folke/lazy.nvim).
   - **Zed**: Modern, fast editor with custom settings.
   - **VSCodium**: Open-source binary of VS Code.
-- **Terminal**: [Alacritty](https://alacritty.org/) with Catppuccin themes and Iosevka Nerd Font (macOS / Arch; Omarchy keeps its own terminal and theme).
+- **Terminal**: [Alacritty](https://alacritty.org/) with Catppuccin themes and Iosevka Nerd Font (Arch; on macOS the config is linked but Homebrew no longer offers Alacritty, so install it yourself; Omarchy keeps its own terminal and theme).
 - **Git**: one SSH key for push/pull and signed commits, set up by `ssh-setup`.
 - **Tools**:
   - [mise](https://mise.jdx.dev/): Polyglot runtime manager (Node, Python, Rust, etc.).

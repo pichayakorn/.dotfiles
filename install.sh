@@ -157,7 +157,8 @@ if ! $LINK_ONLY; then
             done
         fi
         info "Installing packages from Brewfile..."
-        brew bundle --file="$DOTFILES_DIR/Brewfile"
+        # One failing entry (e.g. a cask Homebrew disabled) shouldn't stop the rest of the setup
+        brew bundle --file="$DOTFILES_DIR/Brewfile" || warn "Some Brewfile entries failed (see above); continuing. Fix the Brewfile, then rerun."
     elif [[ "$DISTRO" == "Arch" ]]; then
         info "Updating the system and installing packages..."
         sudo pacman -Syu --needed --noconfirm zsh git stow curl wget \

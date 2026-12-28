@@ -22,7 +22,8 @@ brew "gh"
 brew "git-lfs"
 brew "mise"
 
-cask "alacritty"
+# alacritty: Homebrew disabled the cask on 2026-09-01 (fails macOS Gatekeeper), so it is not
+# installed here; its config (standalone/alacritty) is still linked for a manual install.
 cask "zed"
 cask "vscodium"
 cask "discord"
